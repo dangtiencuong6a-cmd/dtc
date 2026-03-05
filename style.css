@@ -1,0 +1,1060 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size: 24px;"><text y="24">💖</text></svg>'), auto;
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    transition: opacity 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+
+/* --- LOGIN SCREEN --- */
+
+#login-screen {
+    background-color: #fff0f5;
+}
+
+.login-left {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.girl-img {
+    max-width: 80%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+.login-right {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    width: 350px;
+}
+
+.login-box h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    color: #ff6b81;
+    margin-bottom: 5px;
+}
+
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ddd;
+    transition: background-color 0.2s;
+}
+
+.dot.active {
+    background-color: #ff6b81;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.numpad button {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1px solid #ffe4e1;
+    background-color: transparent;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.numpad button:hover,
+.numpad button:active {
+    background-color: #ff6b81;
+    color: white;
+    border-color: #ff6b81;
+}
+
+.numpad .action-btn {
+    font-size: 1.2em;
+    border: none;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   MÀN HÌNH CHÍNH (ĐÃ LÀM MỚI HOÀN TOÀN) 
+   ========================================= */
+
+#main-screen {
+    /* Nền chuyển sắc ấm áp từ xanh nhạt sang hồng nhạt */
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+/* Hiệu ứng bay lơ lửng ở background */
+
+.decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-item {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0.6;
+    animation: floatUp 10s linear infinite;
+    bottom: -50px;
+}
+
+
+/* Setup vị trí rải rác và tốc độ bay cho từng icon */
+
+.floating-item:nth-child(1) {
+    left: 10%;
+    animation-duration: 12s;
+    animation-delay: 0s;
+}
+
+.floating-item:nth-child(2) {
+    left: 25%;
+    animation-duration: 15s;
+    animation-delay: 2s;
+}
+
+.floating-item:nth-child(3) {
+    left: 45%;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.floating-item:nth-child(4) {
+    left: 65%;
+    animation-duration: 14s;
+    animation-delay: 1s;
+}
+
+.floating-item:nth-child(5) {
+    left: 80%;
+    animation-duration: 11s;
+    animation-delay: 3s;
+}
+
+.floating-item:nth-child(6) {
+    left: 90%;
+    animation-duration: 13s;
+    animation-delay: 5s;
+}
+
+.floating-item:nth-child(7) {
+    left: 35%;
+    animation-duration: 16s;
+    animation-delay: 0.5s;
+    font-size: 1.5em;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* Tiêu đề lung linh, có nền kính mờ */
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5em;
+    color: #c2185b;
+    /* Hồng đậm */
+    margin-bottom: 40px;
+    text-align: center;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.4);
+    /* Nền kính mờ */
+    padding: 15px 50px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(194, 24, 91, 0.15);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 600px;
+    z-index: 1;
+}
+
+
+/* Các ô menu thiết kế lại theo dạng Thẻ bài (Card) mềm mại */
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.75);
+    /* Hơi trong suốt */
+    backdrop-filter: blur(10px);
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #d81b60;
+    border-radius: 30px;
+    /* Bo góc tròn nhiều hơn */
+    box-shadow: 0 8px 20px rgba(216, 27, 96, 0.1), inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+}
+
+.menu-icon {
+    font-size: 2.2em;
+}
+
+
+/* Icon to rõ rệt */
+
+.menu-item:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(216, 27, 96, 0.25);
+    background: #fff0f5;
+}
+
+
+/* --- MODALS GENERAL --- */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    position: relative;
+    animation: popIn 0.3s ease-out forwards;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    background: #ff4757;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.download-btn {
+    position: absolute;
+    top: 15px;
+    right: 55px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    height: 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.download-btn:hover {
+    background: #c2185b;
+}
+
+
+/* --- NAME INPUT MODAL --- */
+
+.name-input-box {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 380px;
+    max-width: 90vw;
+}
+
+.name-input-box h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+    color: #d81b60;
+    /* Green theme color */
+    margin-bottom: 10px;
+}
+
+.name-input-box p {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.name-input-box input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+}
+
+.name-input-box input[type="text"]:focus {
+    outline: none;
+    border-color: #d81b60;
+    /* Green theme color */
+}
+
+.name-input-box button {
+    background: #d81b60;
+    /* Green theme color */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.name-input-box button:hover {
+    background: #c2185b;
+    /* Darker green */
+}
+
+
+/* --- 1. CERTIFICATE --- */
+
+.certificate-container {
+    width: 800px;
+    max-width: 90vw;
+    background: #fdfbf4;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-family: 'Times New Roman', serif;
+}
+
+.certificate-border {
+    border: 10px double #c0a062;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.certificate-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.certificate-header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    color: #b3862f;
+    margin: 0;
+    font-weight: normal;
+}
+
+.cert-header-icon {
+    font-size: 2.5em;
+    color: #ff6b81;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.laurel-left,
+.laurel-right {
+    width: 80px;
+}
+
+.laurel-right {
+    transform: scaleX(-1);
+}
+
+.cert-subtitle {
+    font-size: 1.2em;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cert-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8em;
+    color: #c2185b;
+    /* Green as default */
+    margin: 10px 0;
+}
+
+.cert-recipient {
+    font-size: 1.5em;
+    margin: 20px 0;
+    color: #333;
+}
+
+.cert-recipient strong {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5em;
+    color: #c2185b;
+}
+
+.cert-body {
+    font-size: 1.1em;
+    color: #444;
+    line-height: 1.6;
+    max-width: 80%;
+    margin: 0 auto 30px auto;
+}
+
+.certificate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.signature-block,
+.date-block {
+    width: 200px;
+}
+
+.signature-block p,
+.date-block p {
+    margin: 0;
+    padding: 0;
+}
+
+.signature-name {
+    font-family: 'Caveat', cursive;
+    font-size: 2em;
+    color: #333;
+    border-bottom: 1px solid #888;
+    padding-bottom: 5px;
+}
+
+.signature-title,
+.date-title {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 5px;
+}
+
+.date-value {
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1.2em;
+    border-bottom: 1px solid #888;
+    padding-bottom: 5px;
+}
+
+.wax-seal {
+    width: 100px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* =========================================
+   2. LETTER MODAL (FONT VIẾT TAY CAVEAT) 
+   ========================================= */
+
+.letter-bg {
+    width: 500px;
+    background: #fffdf5;
+    border: 2px dashed #dcdde1;
+    border-radius: 15px;
+    background-image: repeating-linear-gradient(transparent, transparent 29px, #e8f5e9 30px);
+    line-height: 35px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.letter-text {
+    font-family: 'Caveat', cursive;
+    /* Đổi sang font viết tay tự nhiên */
+    font-size: 2.3em;
+    /* Tăng size để dễ đọc hơn */
+    font-weight: 600;
+    color: #2c3e50;
+    min-height: 200px;
+}
+
+.letter-text h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2em;
+    /* Tương đối so với size chữ bên trên */
+    margin-bottom: 10px;
+    color: #c2185b;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+    color: #444;
+}
+
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+.signature {
+    font-family: 'Caveat', cursive;
+    text-align: right;
+    margin-top: 30px;
+    font-weight: 700;
+    color: #c2185b;
+    font-size: 1em;
+}
+
+.letter-icon {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    width: 40px;
+    opacity: 0.8;
+}
+
+
+/* --- 3. GIFT MODAL --- */
+
+.gift-box {
+    width: 600px;
+    height: 400px;
+    background-color: #1a1a1a;
+    transition: all 0.4s ease;
+    border-radius: 15px;
+}
+
+.expand-btn {
+    position: absolute;
+    top: 15px;
+    right: 55px;
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    z-index: 10;
+}
+
+.expand-btn:hover {
+    color: #81c784;
+}
+
+.gift-box.fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+}
+
+#flower-container {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Khung chứa nội dung chữ */
+
+.letter-text {
+    min-height: 200px;
+    color: #2c3e50;
+}
+
+
+/* 1. Dòng chữ "Hello bạn Phượng," (Dùng Adam Script) */
+
+.letter-text h3 {
+    font-family: 'Adam Script', 'Great Vibes', cursive;
+    font-size: 2.5em;
+    /* Kích thước to hơn chút cho font viết tay nét mỏng */
+    margin-bottom: 15px;
+    color: #c2185b;
+    font-weight: normal;
+}
+
+
+/* 2. Dòng chữ gõ Typewriter (Dùng Dancing Script) */
+
+#typewriter-text,
+.cursor {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6em;
+    /* Cỡ chữ vừa phải dễ đọc */
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+
+/* 3. Dòng chữ ký "- From Lộc -" (Dùng Adam Script) */
+
+.signature {
+    font-family: 'Adam Script', 'Great Vibes', cursive;
+    text-align: right;
+    margin-top: 30px;
+    font-size: 2.2em;
+    color: #c2185b;
+    font-weight: normal;
+}
+
+
+/* =========================================
+   CĂN CHỈNH LẠI KÍCH THƯỚC CHỮ CHO LÁ THƯ
+   ========================================= */
+
+
+/* Khung chứa nội dung chữ */
+
+.letter-text {
+    min-height: 120px;
+    /* Thu nhỏ chiều cao tối thiểu để thư không bị trống */
+    color: #2c3e50;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* 1. Dòng chữ "Hello bạn Phượng," (Dùng Adam Script) */
+
+.letter-text h3 {
+    font-family: 'Adam Script', 'Great Vibes', cursive;
+    font-size: 2.2em;
+    /* Giảm size xuống một chút để thanh thoát hơn */
+    margin-bottom: 5px;
+    /* Ép dòng chữ chào sát vào nội dung chúc */
+    color: #c2185b;
+    font-weight: normal;
+}
+
+
+/* 2. Dòng chữ gõ Typewriter (Dùng Dancing Script) */
+
+#typewriter-text,
+.cursor {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4em;
+    /* Chữ nhỏ lại vừa vặn, không bị tràn dòng quá nhiều */
+    font-weight: 600;
+    line-height: 1.5;
+    /* Khoảng cách dòng hẹp lại để các dòng chữ kết lại với nhau hơn */
+}
+
+
+/* 3. Dòng chữ ký "- From Lộc -" (Dùng Adam Script) */
+
+.signature {
+    font-family: 'Adam Script', 'Great Vibes', cursive;
+    text-align: right;
+    margin-top: 15px;
+    /* Giảm khoảng cách từ lời chúc xuống chữ ký */
+    font-size: 1.8em;
+    /* Chữ ký nhỏ lại cho cân đối với phần nội dung */
+    color: #c2185b;
+    font-weight: normal;
+}
+
+.letter-bg {
+    width: 500px;
+    max-width: 90vw;
+    /* Đảm bảo không bị tràn viền nếu xem trên điện thoại */
+    background: #fffdf5;
+    border: 2px dashed #dcdde1;
+    border-radius: 15px;
+    background-image: repeating-linear-gradient(transparent, transparent 29px, #e8f5e9 30px);
+    line-height: 35px;
+    padding: 30px 40px;
+    /* Cắt bớt khoảng trống thừa ở trên và dưới */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.girl-img {
+    max-width: 80%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+    transform: translateX(140px);
+    /* Thêm dòng này: số dương đẩy sang phải, số âm đẩy sang trái */
+}
+
+
+/* 1. Dòng chữ "Hello bạn Phượng" */
+
+.letter-text h3 {
+    font-family: 'Rokkitt', cursive;
+    /* Đã đổi sang font Charm */
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: #c2185b;
+    font-weight: 700;
+    /* Làm chữ đậm lên một chút cho rõ nét */
+}
+
+
+/* 3. Dòng chữ ký "- From Lộc -" */
+
+.signature {
+    font-family: 'Rokkitt', cursive;
+    /* Đã đổi sang font Charm */
+    text-align: right;
+    margin-top: 15px;
+    font-size: 0.8em;
+    color: #c2185b;
+    font-weight: 700;
+    /* Làm chữ đậm lên một chút cho rõ nét */
+    margin-right: 43px;
+    /* Đẩy chữ ký sang trái để cân đối với phần nội dung */
+}
+
+.letter-icon {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    width: 40px;
+    opacity: 0.8;
+    /* Thêm dòng này để xoay icon qua trái 90 độ */
+    transform: rotate(-90deg) scale(1.3);
+    margin-right: 15px;
+}
+
+
+/* =========================================
+   THEME HỒNG (Tự động kích hoạt nếu nhập Pass 2)
+   ========================================= */
+
+
+/* Khi màn hình nhỏ hơn 768px (Điện thoại và Máy tính bảng) */
+
+@media (max-width: 768px) {
+    /* 1. Màn hình Login: Chồng ảnh lên trên, bàn phím xuống dưới */
+    .screen {
+        flex-direction: column;
+        overflow-y: auto;
+        /* Cho phép cuộn nếu nội dung dài */
+    }
+    .login-left,
+    .login-right {
+        width: 100%;
+        height: auto;
+        padding: 10px;
+    }
+    .girl-img {
+        transform: translateX(0);
+        /* Bỏ nhích phải để ảnh nằm giữa */
+        max-width: 70%;
+        margin-top: 20px;
+    }
+    /* 2. Menu chính: Để 1 cột cho đỡ chật */
+    .menu-grid {
+        gap: 15px;
+        max-width: 100%;
+    }
+    .menu-item {
+        width: 140px;
+        /* Thu nhỏ các ô menu lại */
+        height: 140px;
+        font-size: 1.1em;
+    }
+    /* 3. Tiêu đề: Giảm kích thước chữ */
+    .main-title {
+        font-size: 2.5em;
+        padding: 10px 20px;
+    }
+    /* 4. Lá thư: Co giãn theo màn hình */
+    .letter-bg {
+        width: 95%;
+        padding: 20px;
+        line-height: 25px;
+    }
+    .letter-text {
+        font-size: 1.2em;
+    }
+    /* 5. Certificate responsive - Chỉnh cho dễ nhìn và dễ tải trên điện thoại */
+    .certificate-container {
+        padding: 10px;
+        /* Giảm padding ngoài */
+    }
+    .certificate-border {
+        padding: 20px 15px;
+        /* Giảm padding trong */
+        border-width: 8px;
+        /* Viền mỏng hơn một chút */
+    }
+    .certificate-header {
+        gap: 10px;
+        /* Giảm khoảng cách icon và chữ */
+        margin-bottom: 15px;
+    }
+    .certificate-header h1 {
+        font-size: 2.3em;
+        /* Giảm size chữ tiêu đề */
+    }
+    .cert-header-icon {
+        font-size: 2em;
+        /* Giảm size icon trái tim */
+    }
+    .cert-title {
+        font-size: 1.9em;
+        /* Giảm size danh hiệu */
+    }
+    .cert-body {
+        max-width: 100%;
+        /* Cho phép chữ tràn hết chiều rộng */
+        font-size: 1em;
+        line-height: 1.5;
+    }
+    .certificate-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        margin-top: 30px;
+        padding: 0;
+        /* Bỏ padding thừa */
+    }
+    .wax-seal {
+        position: static;
+        transform: none;
+        order: -1;
+        margin-bottom: 15px;
+        width: 80px;
+        /* Thu nhỏ con dấu */
+    }
+    .close-btn {
+        width: 34px;
+        height: 34px;
+    }
+    .download-btn {
+        right: 59px;
+        /* Tăng khoảng cách với nút close (15px + 34px + 10px) */
+        height: 34px;
+        /* Nút cao hơn, dễ bấm hơn */
+    }
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.gift-box {
+    width: 600px;
+    height: 400px;
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    /* thêm dòng này */
+}
+
+#flower-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    /* thay cho top + left + width + height */
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    /* chuẩn mobile mới */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.gift-box.fullscreen {
+    width: 100%;
+    height: 100dvh;
+}
+
+
+/* =========================================
+   THEME XANH DƯƠNG (Tự động kích hoạt nếu nhập Pass 2)
+   ========================================= */
+
+body.blue-theme #main-screen {
+    /* Đổi nền gradient từ Xanh Lá -> Xanh Dương đậm */
+    background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 50%, #42a5f5 100%);
+}
+
+body.blue-theme .main-title {
+    color: #1565c0;
+    /* Xanh đậm */
+    box-shadow: 0 10px 30px rgba(21, 101, 192, 0.15);
+}
+
+body.blue-theme .menu-item {
+    color: #1976d2;
+    box-shadow: 0 8px 20px rgba(25, 118, 210, 0.1), inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+body.blue-theme .menu-item:hover {
+    box-shadow: 0 15px 30px rgba(25, 118, 210, 0.25);
+    background: #e3f2fd;
+    /* Sáng lên khi hover */
+}
+
+
+/* --- Đổi Tone Màu Chữ trong Lá Thư sang Xanh Dương --- */
+
+body.blue-theme .letter-text h3,
+body.blue-theme .signature {
+    color: #1565c0;
+}
+
+
+/* --- Đổi Tone Màu Certificate sang Xanh Dương --- */
+
+body.blue-theme .cert-title,
+body.blue-theme .cert-recipient strong {
+    color: #1565c0;
+}
+
+
+/* --- Đổi Tone Name Input sang Xanh Dương --- */
+
+body.blue-theme .name-input-box h3 {
+    color: #1976d2;
+}
+
+body.blue-theme .name-input-box input[type="text"]:focus {
+    border-color: #1976d2;
+}
+
+body.blue-theme .name-input-box button {
+    background: #1976d2;
+}
+
+body.blue-theme .name-input-box button:hover {
+    background: #1565c0;
+}

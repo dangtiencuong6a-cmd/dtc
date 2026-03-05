@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Women's Day 8/3</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@400;700;800&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <body>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <div id="login-screen" class="screen">
+            <div class="login-left">
+                <img src="anh-lock.jpg" alt="My Girl" class="girl-img">
+            </div>
+            <div class="login-right">
+                <div class="login-box">
+                    <h2>Hello Bạn</h2>
+                    <p>Nhập mã PIN để mở quà nhé!</p>
+
+                    <div class="pin-display" id="pin-display">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <p id="error-msg" style="color: red; display: none; font-size: 0.9em; margin-bottom: 10px;">Sai mật khẩu rồi!</p>
+
+                    <div class="numpad">
+                        <button onclick="addNumber(1)">1</button>
+                        <button onclick="addNumber(2)">2</button>
+                        <button onclick="addNumber(3)">3</button>
+                        <button onclick="addNumber(4)">4</button>
+                        <button onclick="addNumber(5)">5</button>
+                        <button onclick="addNumber(6)">6</button>
+                        <button onclick="addNumber(7)">7</button>
+                        <button onclick="addNumber(8)">8</button>
+                        <button onclick="addNumber(9)">9</button>
+                        <button onclick="clearPin()" class="action-btn">C</button>
+                        <button onclick="addNumber(0)">0</button>
+                        <button onclick="checkPin()" class="action-btn" style="color:#ff6b81">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-screen" class="screen hidden">
+            <div class="decorations">
+                <div class="floating-item">💖</div>
+                <div class="floating-item">💕</div>
+                <div class="floating-item">✨</div>
+                <div class="floating-item">❤️</div>
+                <div class="floating-item">💓</div>
+                <div class="floating-item">🌸</div>
+                <div class="floating-item">🎀</div>
+            </div>
+
+            <h1 class="main-title">Happy Women's Day K36 GEO CHL</h1>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('name-input-modal')">
+                    <span class="menu-icon">🏆</span>
+                    <span>Chứng nhận</span>
+                </div>
+                <div class="menu-item" onclick="openModal('letter-modal')">
+                    <span class="menu-icon">💌</span>
+                    <span>Letter</span>
+                </div>
+                <div class="menu-item" onclick="openModal('gift-modal')">
+                    <span class="menu-icon">🎁</span>
+                    <span>Gift</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Name Input Modal -->
+        <div id="name-input-modal" class="modal hidden">
+            <div class="modal-content name-input-box">
+                <button class="close-btn" onclick="closeModal('name-input-modal')">X</button>
+                <h3>Dành tặng cho ai?</h3>
+                <p>Hãy điền tên người bạn muốn trao tặng chứng nhận này nhé!</p>
+                <input type="text" id="recipient-name-input" placeholder="Ví dụ: Cô Hương Cute">
+                <button onclick="generateCertificate()">Xác nhận</button>
+            </div>
+        </div>
+
+        <!-- Certificate Modal -->
+        <div id="certificate-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeModal('certificate-modal')">&times;</button>
+                <button class="download-btn" onclick="downloadCertificate()">Tải về 📥</button>
+                <div class="certificate-container">
+                    <div class="certificate-border">
+                        <div class="certificate-header">
+                            <span class="cert-header-icon">💖</span>
+                            <h1>Giấy Chứng Nhận</h1>
+                            <span class="cert-header-icon">💖</span>
+                        </div>
+                        <p class="cert-subtitle">Công nhận danh hiệu</p>
+                        <h2 class="cert-title">NGƯỜI PHỤ NỮ MAY MẮN NHẤT K36 ĐỊA</h2>
+                        <p class="cert-recipient">Thân tặng <strong id="cert-recipient-name"></strong></p>
+                        <p class="cert-body">
+                            Nhân ngày Quốc tế Phụ nữ 8/3, chứng nhận bạn đã luôn xinh đẹp, mạnh mẽ, và là nguồn cảm hứng bất tận. Chúc bạn sẽ luôn tỏa sáng và đạt được mọi điều mình mong ước.
+                        </p>
+                        <div class="certificate-footer">
+                            <div class="signature-block">
+                                <p class="signature-name">Cường</p>
+                                <p class="signature-title">NGƯỜI CẤP</p>
+                            </div>
+                            <div class="date-block">
+                                <p class="date-value">08-03-2026</p>
+                                <p class="date-title">Ngày cấp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="letter-modal" class="modal hidden">
+            <div class="modal-content letter-bg">
+                <button class="close-btn" onclick="closeModal('letter-modal')">&times;</button>
+                <div class="letter-text">
+                    <h3 id="letter-greeting">Hello Bạn,</h3>
+                    <p><span id="typewriter-text"></span><span class="cursor">|</span></p>
+                    <p class="signature">- From Cường -</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="gift-modal" class="modal hidden">
+            <div class="modal-content gift-box" id="gift-box">
+                <button class="close-btn" onclick="closeModal('gift-modal')">&times;</button>
+                <button class="expand-btn" onclick="toggleFullscreen()"><span id="expand-icon">⛶</span></button>
+
+                <div id="flower-container" style="width: 100%; height: 100%; border-radius: 15px; overflow: hidden;">
+                    <iframe src="Gift.html" width="100%" height="100%" frameborder="0" style="border: none;"></iframe>
+                </div>
+
+            </div>
+        </div>
+
+        <script src="script.js" defer></script>
+    </body>
+
+</html>
